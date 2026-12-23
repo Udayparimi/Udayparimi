@@ -1,3 +1,4 @@
+// Local Three.js 0.179.1 ESM subset, bundled with esbuild 0.28.2. MIT notice in geometry.module.js.
 const host = document.querySelector('#scene');
 const button = document.querySelector('#motion');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +42,7 @@ async function start() {
   if (started || reduceMotion.matches) return;
   started = true;
   try {
-    const T = await import('https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js');
+    const T = await import('./geometry.module.js');
     if (reduceMotion.matches) {
       started = false;
       return;
